@@ -10,6 +10,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
 import androidx.fragment.app.Fragment
+import com.rejowan.deviceinfo.R
 import com.rejowan.deviceinfo.databinding.FragmentOsBinding
 import com.rejowan.deviceinfo.detailsMVVM.DeviceDetailsUtils.Companion.getFormattedUptime
 import com.rejowan.deviceinfo.detailsMVVM.DeviceDetailsViewModel
@@ -46,7 +47,7 @@ class OsFragment : Fragment() {
             if (it != null) {
                 val androidVersionModel = AndroidVersionIcon().getVersionByApiLevel(it.apiLevel)
 
-                binding.osIcon.setImageResource(androidVersionModel!!.image)
+                binding.osIcon.setImageResource(androidVersionModel?.image ?: R.drawable.ic_android_partner)
                 binding.versionName.text = it.versionName.toString()
                 binding.apiLevelName.text = "API " + it.apiLevel.toString()
 

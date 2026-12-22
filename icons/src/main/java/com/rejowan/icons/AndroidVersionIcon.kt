@@ -246,6 +246,33 @@ class AndroidVersionIcon {
                 R.drawable.ic_android_14
             )
         )
+        versionList.add(
+            AndroidVersionModel(
+                "Android 15",
+                "Vanilla Ice Cream",
+                "15",
+                35,
+                R.drawable.ic_android_generic
+            )
+        )
+        versionList.add(
+            AndroidVersionModel(
+                "Android 16",
+                "Baklava",
+                "16",
+                36,
+                R.drawable.ic_android_generic
+            )
+        )
+        versionList.add(
+            AndroidVersionModel(
+                "Android 17",
+                "Cinnamon Bun",
+                "17",
+                37,
+                R.drawable.ic_android_generic
+            )
+        )
 
 
     }

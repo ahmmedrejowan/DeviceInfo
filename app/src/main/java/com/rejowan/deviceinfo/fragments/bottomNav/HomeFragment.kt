@@ -117,7 +117,8 @@ class HomeFragment : Fragment() {
         deviceDetailsViewModel.osDataModel.observe(viewLifecycleOwner) {
             if (it != null) {
                 binding.androidVersion.text = it.versionName
-                binding.androidIcon.setImageResource(AndroidVersionIcon().getVersionByApiLevel(it.apiLevel)!!.image)
+                binding.androidIcon.setImageResource(AndroidVersionIcon().getVersionByApiLevel(it.apiLevel)?.image
+                    ?: R.drawable.ic_android_partner)
             }
         }
 
