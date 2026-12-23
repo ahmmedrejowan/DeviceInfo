@@ -201,8 +201,8 @@ class DeviceDetailsRepository(private val context: Context) {
         }
     }
 
-    suspend fun getCpuData() {
-        withContext(Dispatchers.IO) {
+    suspend fun getCpuData(): CpuDataModel {
+        return withContext(Dispatchers.IO) {
 
             val fileReader = FileReader("/proc/cpuinfo")
             val bufferedReader = fileReader.buffered()
@@ -313,6 +313,7 @@ class DeviceDetailsRepository(private val context: Context) {
             )
 
             _cpuDBModel.postValue(cpuData)
+            cpuData
 
         }
     }
@@ -330,8 +331,11 @@ class DeviceDetailsRepository(private val context: Context) {
                 async { withContext(Dispatchers.Main) { getOpenGLES(context) } }
             val openGlVersion = deferredGlesVersion.await()
 
+            // The GPU screen can ask before the CPU details have been loaded.
+            val cpuModel = (cpuDataModel.value ?: getCpuData()).model.orEmpty()
+
             val gpuDataModel = GpuDataModel(
-                name = getCpuDataByModel(cpuDataModel.value?.model!!)?.gpu ?: "N/A",
+                name = getCpuDataByModel(cpuModel)?.gpu ?: "N/A",
                 vendor = vendor ?: "N/A",
                 renderer = renderer ?: "N/A",
                 version = version ?: "N/A",
@@ -553,8 +557,6 @@ class DeviceDetailsRepository(private val context: Context) {
     suspend fun getCameraData() {
         withContext(Dispatchers.IO) {
 
-            val miniCameraModelList = mutableListOf<MiniCameraModel>()
-
             val cameraManager = context.getSystemService(Context.CAMERA_SERVICE) as CameraManager
             val cameraIds = cameraManager.cameraIdList
 
@@ -574,17 +576,10 @@ class DeviceDetailsRepository(private val context: Context) {
                 facing == CameraCharacteristics.LENS_FACING_FRONT
             }
 
-            if (!backCamera.isNullOrEmpty()) {
-                miniCameraModelList.add(0, getCameraDetails(backCamera, cameraManager))
-            }
-
-            if (!frontCamera.isNullOrEmpty()) {
-                miniCameraModelList.add(1, getCameraDetails(frontCamera, cameraManager))
-            }
-
-
+            // Not every device has both.
             val cameraData = CameraDataModel(
-                cameraList = miniCameraModelList
+                backCamera = backCamera?.let { getCameraDetails(it, cameraManager) },
+                frontCamera = frontCamera?.let { getCameraDetails(it, cameraManager) }
             )
 
             _cameraDataModel.postValue(cameraData)
@@ -695,11 +690,11 @@ class DeviceDetailsRepository(private val context: Context) {
             val systemApps = mutableListOf<PackageInfo>()
 
             userApps.addAll(listOfApps.filter {
-                it.applicationInfo.flags and 1 == 0
+                it.applicationInfo!!.flags and 1 == 0
             })
 
             systemApps.addAll(listOfApps.filter {
-                it.applicationInfo.flags and 1 != 0
+                it.applicationInfo!!.flags and 1 != 0
             })
 
             _allApps.postValue(listOfApps)

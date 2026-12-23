@@ -28,12 +28,12 @@ class AppsListAdapter(private val listOfApps: MutableList<PackageInfo>) :
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         val item = listOfApps[position]
 
-        val name = item.applicationInfo.loadLabel(holder.itemView.context.packageManager).toString()
+        val name = item.applicationInfo!!.loadLabel(holder.itemView.context.packageManager).toString()
         val packageName = item.packageName
         val version = item.versionName
-        val targetApi = item.applicationInfo.targetSdkVersion.toString()
-        val appIcon = item.applicationInfo.loadIcon(holder.itemView.context.packageManager)
-        val appSize = File(item.applicationInfo.sourceDir).length() / (1024f * 1024f)
+        val targetApi = item.applicationInfo!!.targetSdkVersion.toString()
+        val appIcon = item.applicationInfo!!.loadIcon(holder.itemView.context.packageManager)
+        val appSize = File(item.applicationInfo!!.sourceDir).length() / (1024f * 1024f)
 
         holder.binding.appName.text = name
         holder.binding.appPackage.text = packageName

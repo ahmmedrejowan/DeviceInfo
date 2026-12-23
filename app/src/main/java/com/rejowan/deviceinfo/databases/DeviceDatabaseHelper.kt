@@ -101,7 +101,6 @@ class DeviceDatabaseHelper(context: Context) :
         }
 
         cursor.close()
-        db.close()
 
         return deviceDBModel
     }
@@ -138,7 +137,6 @@ class DeviceDatabaseHelper(context: Context) :
         }
 
         cursor.close()
-        db.close()
 
         return deviceDBModel
     }

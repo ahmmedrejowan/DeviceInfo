@@ -8,6 +8,8 @@
         <item name="backgroundColor">@color/backgroundColor</item>
         <item name="android:statusBarColor">@color/backgroundColor</item>
         <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar" tools:targetApi="o_mr1">true</item>
+        <item name="android:windowBackground">@color/backgroundColor</item>
 
     </style>
 

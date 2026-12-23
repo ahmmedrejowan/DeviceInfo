@@ -54,7 +54,7 @@ class AppDetails : AppCompatActivity() {
 
     private fun setupUI(packageInfo: PackageInfo) {
 
-        val name = packageInfo.applicationInfo.loadLabel(packageManager).toString()
+        val name = packageInfo.applicationInfo!!.loadLabel(packageManager).toString()
         val packageName = packageInfo.packageName
         val versionName = packageInfo.versionName
         val versionCode = if (SDK_INT >= Build.VERSION_CODES.P) {
@@ -62,11 +62,11 @@ class AppDetails : AppCompatActivity() {
         } else {
             packageInfo.versionCode.toString()
         }
-        val targetApi = "API ${packageInfo.applicationInfo.targetSdkVersion}"
-        val minApi = "API ${packageInfo.applicationInfo.minSdkVersion}"
-        val appIcon = packageInfo.applicationInfo.loadIcon(packageManager)
+        val targetApi = "API ${packageInfo.applicationInfo!!.targetSdkVersion}"
+        val minApi = "API ${packageInfo.applicationInfo!!.minSdkVersion}"
+        val appIcon = packageInfo.applicationInfo!!.loadIcon(packageManager)
         val appSize =
-            packageInfo.applicationInfo.sourceDir.let { File(it).length() / (1024f * 1024f) }
+            packageInfo.applicationInfo!!.sourceDir.let { File(it).length() / (1024f * 1024f) }
         val installedDate = packageInfo.firstInstallTime
         val updatedDate = packageInfo.lastUpdateTime
         val installer = packageManager.getInstallerPackageName(packageName)
@@ -145,7 +145,7 @@ class AppDetails : AppCompatActivity() {
 
 
         val listOfNativeLibraries: Array<String> =
-            packageInfo.applicationInfo.nativeLibraryDir?.let { File(it).list() } ?: emptyArray()
+            packageInfo.applicationInfo!!.nativeLibraryDir?.let { File(it).list() } ?: emptyArray()
 
 
 

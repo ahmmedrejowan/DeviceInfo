@@ -258,7 +258,7 @@ class DeviceDetailsUtils {
             return try {
                 val packageName = GoogleApiAvailability.GOOGLE_PLAY_SERVICES_PACKAGE
                 val packageInfo = context.packageManager.getPackageInfo(packageName, 0)
-                packageInfo.versionName
+                packageInfo.versionName ?: "N/A"
             } catch (e: PackageManager.NameNotFoundException) {
                 e.printStackTrace()
                 "N/A"

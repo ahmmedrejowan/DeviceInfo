@@ -68,21 +68,16 @@ public class DonutProgress extends View
 
 
     private static final String INSTANCE_STATE = "saved_instance";
-    private static final String INSTANCE_TEXT_COLOR = "text_color";
     private static final String INSTANCE_TEXT_SIZE = "text_size";
     private static final String INSTANCE_TEXT = "text";
     private static final String INSTANCE_INNER_BOTTOM_TEXT_SIZE = "inner_bottom_text_size";
     private static final String INSTANCE_INNER_BOTTOM_TEXT = "inner_bottom_text";
-    private static final String INSTANCE_INNER_BOTTOM_TEXT_COLOR = "inner_bottom_text_color";
-    private static final String INSTANCE_FINISHED_STROKE_COLOR = "finished_stroke_color";
-    private static final String INSTANCE_UNFINISHED_STROKE_COLOR = "unfinished_stroke_color";
     private static final String INSTANCE_MAX = "max";
     private static final String INSTANCE_PROGRESS = "progress";
     private static final String INSTANCE_SUFFIX = "suffix";
     private static final String INSTANCE_PREFIX = "prefix";
     private static final String INSTANCE_FINISHED_STROKE_WIDTH = "finished_stroke_width";
     private static final String INSTANCE_UNFINISHED_STROKE_WIDTH = "unfinished_stroke_width";
-    private static final String INSTANCE_BACKGROUND_COLOR = "inner_background_color";
     private static final String INSTANCE_STARTING_DEGREE = "starting_degree";
     private static final String INSTANCE_INNER_DRAWABLE = "inner_drawable";
 
@@ -523,14 +518,9 @@ public class DonutProgress extends View
     {
         final Bundle bundle = new Bundle();
         bundle.putParcelable(INSTANCE_STATE, super.onSaveInstanceState());
-        bundle.putInt(INSTANCE_TEXT_COLOR, getTextColor());
         bundle.putFloat(INSTANCE_TEXT_SIZE, getTextSize());
         bundle.putFloat(INSTANCE_INNER_BOTTOM_TEXT_SIZE, getInnerBottomTextSize());
-        bundle.putFloat(INSTANCE_INNER_BOTTOM_TEXT_COLOR, getInnerBottomTextColor());
         bundle.putString(INSTANCE_INNER_BOTTOM_TEXT, getInnerBottomText());
-        bundle.putInt(INSTANCE_INNER_BOTTOM_TEXT_COLOR, getInnerBottomTextColor());
-        bundle.putInt(INSTANCE_FINISHED_STROKE_COLOR, getFinishedStrokeColor());
-        bundle.putInt(INSTANCE_UNFINISHED_STROKE_COLOR, getUnfinishedStrokeColor());
         bundle.putInt(INSTANCE_MAX, getMax());
         bundle.putInt(INSTANCE_STARTING_DEGREE, getStartingDegree());
         bundle.putFloat(INSTANCE_PROGRESS, getProgress());
@@ -539,7 +529,6 @@ public class DonutProgress extends View
         bundle.putString(INSTANCE_TEXT, getText());
         bundle.putFloat(INSTANCE_FINISHED_STROKE_WIDTH, getFinishedStrokeWidth());
         bundle.putFloat(INSTANCE_UNFINISHED_STROKE_WIDTH, getUnfinishedStrokeWidth());
-        bundle.putInt(INSTANCE_BACKGROUND_COLOR, getInnerBackgroundColor());
         bundle.putInt(INSTANCE_INNER_DRAWABLE, getAttributeResourceId());
         return bundle;
     }
@@ -550,16 +539,11 @@ public class DonutProgress extends View
         if (state instanceof Bundle)
         {
             final Bundle bundle = (Bundle) state;
-            textColor = bundle.getInt(INSTANCE_TEXT_COLOR);
             textSize = bundle.getFloat(INSTANCE_TEXT_SIZE);
             innerBottomTextSize = bundle.getFloat(INSTANCE_INNER_BOTTOM_TEXT_SIZE);
             innerBottomText = bundle.getString(INSTANCE_INNER_BOTTOM_TEXT);
-            innerBottomTextColor = bundle.getInt(INSTANCE_INNER_BOTTOM_TEXT_COLOR);
-            finishedStrokeColor = bundle.getInt(INSTANCE_FINISHED_STROKE_COLOR);
-            unfinishedStrokeColor = bundle.getInt(INSTANCE_UNFINISHED_STROKE_COLOR);
             finishedStrokeWidth = bundle.getFloat(INSTANCE_FINISHED_STROKE_WIDTH);
             unfinishedStrokeWidth = bundle.getFloat(INSTANCE_UNFINISHED_STROKE_WIDTH);
-            innerBackgroundColor = bundle.getInt(INSTANCE_BACKGROUND_COLOR);
             attributeResourceId = bundle.getInt(INSTANCE_INNER_DRAWABLE);
             initInnerBitmap();
             initPainters();

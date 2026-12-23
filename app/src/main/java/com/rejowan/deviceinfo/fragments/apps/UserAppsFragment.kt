@@ -167,25 +167,25 @@ class UserAppsFragment : Fragment() {
             when (sort) {
                 "App Name (A-Z)" -> {
                     userApps.sortBy {
-                        it.applicationInfo.loadLabel(requireActivity().packageManager).toString().lowercase()
+                        it.applicationInfo!!.loadLabel(requireActivity().packageManager).toString().lowercase()
                     }
                 }
 
                 "App Name (Z-A)" -> {
                     userApps.sortByDescending {
-                        it.applicationInfo.loadLabel(requireActivity().packageManager).toString().lowercase()
+                        it.applicationInfo!!.loadLabel(requireActivity().packageManager).toString().lowercase()
                     }
                 }
 
                 "App Size (DESC)" -> {
                     userApps.sortByDescending {
-                        File(it.applicationInfo.publicSourceDir).length()
+                        File(it.applicationInfo!!.publicSourceDir).length()
                     }
                 }
 
                 "App Size (ASC)" -> {
                     userApps.sortBy {
-                        File(it.applicationInfo.publicSourceDir).length()
+                        File(it.applicationInfo!!.publicSourceDir).length()
                     }
                 }
 

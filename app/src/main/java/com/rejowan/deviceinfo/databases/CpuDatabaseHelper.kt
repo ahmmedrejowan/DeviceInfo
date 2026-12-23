@@ -117,7 +117,6 @@ class CpuDatabaseHelper(context: Context) :
         }
 
         cursor.close()
-        db.close()
 
         return cpuData
     }

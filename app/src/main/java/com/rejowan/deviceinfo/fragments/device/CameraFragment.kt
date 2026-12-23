@@ -4,6 +4,7 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import com.rejowan.deviceinfo.databinding.FragmentCameraBinding
 import com.rejowan.deviceinfo.detailsMVVM.DeviceDetailsViewModel
@@ -28,9 +29,11 @@ class CameraFragment : Fragment() {
 
         deviceDetailsViewModel.cameraDataModel.observe(viewLifecycleOwner) {
            if (it!=null) {
-               setupBackCamera(it.cameraList[0])
+               binding.backCameraCard.isVisible = it.backCamera != null
+               it.backCamera?.let(::setupBackCamera)
 
-               setupFrontCamera(it.cameraList[1])
+               binding.frontCameraCard.isVisible = it.frontCamera != null
+               it.frontCamera?.let(::setupFrontCamera)
            }
 
         }

@@ -1,7 +1,8 @@
 package com.rejowan.deviceinfo.detailsMVVM.dataClass
 
 data class CameraDataModel(
-    val cameraList: List<MiniCameraModel>
+    val backCamera: MiniCameraModel?,
+    val frontCamera: MiniCameraModel?
 )
 
 data class MiniCameraModel(

@@ -39,6 +39,7 @@
 
 
         <com.google.android.material.card.MaterialCardView
+            android:id="@+id/backCameraCard"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginStart="15dp"
@@ -634,6 +635,7 @@
 
 
         <com.google.android.material.card.MaterialCardView
+            android:id="@+id/frontCameraCard"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginStart="15dp"

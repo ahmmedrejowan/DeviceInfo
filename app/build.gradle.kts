@@ -5,12 +5,12 @@ plugins {
 
 android {
     namespace = "com.rejowan.deviceinfo"
-    compileSdk = 34
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "com.rejowan.deviceinfo"
         minSdk = 24
-        targetSdk = 34
+        targetSdk = 36
         versionCode = 1
         versionName = "1.0.0"
 
